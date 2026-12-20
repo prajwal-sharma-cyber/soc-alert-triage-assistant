@@ -1,0 +1,48 @@
+# SOC Alert Triage Assistant
+
+![python](https://img.shields.io/badge/python-3.10%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+
+A defensive Python CLI that takes a JSON export of SIEM/EDR alerts and does the first pass a tier-1 SOC analyst makes: **scores severity, maps each alert to MITRE ATT&CK, assigns an SLA, and lists concrete next steps** — sorted so the queue is worked in the right order.
+
+## Why this project
+Alert queues fail when everything looks urgent. This tool makes triage explainable: every point comes from a visible rule (attack type, asset criticality, internet exposure, confirmation), so an analyst can defend *why* an alert is CRITICAL and what happens next.
+
+## Features
+- Rule-based scoring for ransomware, malware, phishing, brute force, password spraying, MFA fatigue, impossible travel, privilege escalation, rogue admin accounts, DNS tunnelling and port scans
+- MITRE ATT&CK technique + tactic mapping per alert
+- Asset weighting (domain controllers and servers outrank workstations)
+- Severity bands with response SLAs (CRITICAL 15 min → LOW next business day)
+- Markdown report or JSON output; exit code 1 when HIGH/CRITICAL alerts exist (pipeline-friendly)
+- Synthetic sample data only; standard library only; pytest tests
+
+## Quick start
+```bash
+git clone https://github.com/prajwal-sharma-cyber/soc-alert-triage-assistant.git
+cd soc-alert-triage-assistant
+python src/triage.py data/sample_alerts.json
+python src/triage.py data/sample_alerts.json --report reports/triage.md
+python -m pytest -q
+```
+
+## Sample output
+```text
+# SOC Alert Triage Report
+Summary: CRITICAL 1, HIGH 3, MEDIUM 0, LOW 1
+
+## [CRITICAL · score 80 · SLA 15 min] Ransomware encryption behaviour detected
+- Asset: FS-01 (server) · User: svc-backup
+- MITRE: T1486 Data Encrypted for Impact (Impact)
+- Next steps:
+  1. Isolate host, preserve evidence, escalate to IR immediately
+```
+
+## Skills demonstrated
+SOC triage workflow · MITRE ATT&CK · severity/SLA reasoning · Python CLI design · testing
+
+## Roadmap
+- [ ] CSV/Syslog input adapters
+- [ ] Deduplication of repeated alerts into one incident
+- [ ] Configurable scoring weights via YAML
+
+## Author
+Prajwal Sharma — Master of Computing (Cyber Security), Southern Cross University (2026) · Melbourne, Australia · [LinkedIn](https://www.linkedin.com/in/prajwal-sharma-503435175)
