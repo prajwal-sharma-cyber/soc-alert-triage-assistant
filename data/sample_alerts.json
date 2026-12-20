@@ -1,0 +1,7 @@
+[
+ {"title":"Ransomware encryption behaviour detected","asset":"FS-01","asset_type":"server","user":"svc-backup","confirmed":true},
+ {"title":"MFA fatigue: 14 push requests in 10 minutes","asset":"LAPTOP-221","asset_type":"workstation","user":"a.nguyen"},
+ {"title":"Phishing email reported by user","asset":"MAIL","asset_type":"server","user":"j.smith"},
+ {"title":"Impossible travel sign-in Melbourne to Frankfurt","asset":"LAPTOP-118","asset_type":"executive laptop","user":"ceo.office"},
+ {"title":"Single failed login","asset":"LAPTOP-045","asset_type":"workstation","user":"t.lee"}
+]
