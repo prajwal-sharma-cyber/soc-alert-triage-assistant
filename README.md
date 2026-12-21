@@ -12,6 +12,7 @@ Alert queues fail when everything looks urgent. This tool makes triage explainab
 - MITRE ATT&CK technique + tactic mapping per alert
 - Asset weighting (domain controllers and servers outrank workstations)
 - Severity bands with response SLAs (CRITICAL 15 min → LOW next business day)
+- Alert deduplication (`src/dedupe.py`): repeated copies of the same alert collapse into one incident with count and first/last seen — see [docs/deduplication.md](docs/deduplication.md)
 - Markdown report or JSON output; exit code 1 when HIGH/CRITICAL alerts exist (pipeline-friendly)
 - Synthetic sample data only; standard library only; pytest tests
 
@@ -41,7 +42,7 @@ SOC triage workflow · MITRE ATT&CK · severity/SLA reasoning · Python CLI desi
 
 ## Roadmap
 - [ ] CSV/Syslog input adapters
-- [ ] Deduplication of repeated alerts into one incident
+- [x] Deduplication of repeated alerts into one incident (`src/dedupe.py`)
 - [ ] Configurable scoring weights via YAML
 
 ## Author
