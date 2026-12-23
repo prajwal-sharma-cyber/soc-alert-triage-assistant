@@ -37,6 +37,9 @@ Summary: CRITICAL 1, HIGH 3, MEDIUM 0, LOW 1
   1. Isolate host, preserve evidence, escalate to IR immediately
 ```
 
+## SOC playbooks
+Five one-page tier-1 playbooks (Detect → Triage → Contain → Escalate): [phishing](docs/playbooks/phishing.md) · [brute force & spraying](docs/playbooks/brute-force-password-spray.md) · [malware](docs/playbooks/malware.md) · [impossible travel](docs/playbooks/impossible-travel.md) · [MFA fatigue](docs/playbooks/mfa-fatigue.md) — index: [docs/playbooks](docs/playbooks/README.md).
+
 ## Skills demonstrated
 SOC triage workflow · MITRE ATT&CK · severity/SLA reasoning · Python CLI design · testing
 
