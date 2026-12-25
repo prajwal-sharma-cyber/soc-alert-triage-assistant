@@ -40,11 +40,24 @@ Summary: CRITICAL 1, HIGH 3, MEDIUM 0, LOW 1
 ## SOC playbooks
 Five one-page tier-1 playbooks (Detect → Triage → Contain → Escalate): [phishing](docs/playbooks/phishing.md) · [brute force & spraying](docs/playbooks/brute-force-password-spray.md) · [malware](docs/playbooks/malware.md) · [impossible travel](docs/playbooks/impossible-travel.md) · [MFA fatigue](docs/playbooks/mfa-fatigue.md) — index: [docs/playbooks](docs/playbooks/README.md).
 
+## CSV input
+
+SIEM/EDR exports are often CSV, not JSON. `src/csv_adapter.py` normalises a
+CSV export into the alert format the triage engine consumes, reporting any
+skipped rows instead of silently scoring them:
+
+```bash
+python src/csv_adapter.py data/sample_alerts.csv > alerts.json
+python src/triage.py alerts.json
+```
+
+Column mapping and defaults: [docs/csv-input.md](docs/csv-input.md).
+
 ## Skills demonstrated
 SOC triage workflow · MITRE ATT&CK · severity/SLA reasoning · Python CLI design · testing
 
 ## Roadmap
-- [ ] CSV/Syslog input adapters
+- [x] CSV input adapter (`src/csv_adapter.py`); Syslog adapter still to come
 - [x] Deduplication of repeated alerts into one incident (`src/dedupe.py`)
 - [ ] Configurable scoring weights via YAML
 

@@ -1,0 +1,4 @@
+title,alert_type,asset,asset_type,user,timestamp,confirmed,internet_facing
+Ransomware encryption behaviour detected,ransomware,FS-01,server,svc-backup,2026-12-25T09:12:00,yes,no
+Repeated MFA pushes denied,mfa_fatigue,WS-1042,workstation,alice,2026-12-25T09:20:00,no,no
+Port scan from external address,port_scan,FW-01,server,unknown,2026-12-25T09:31:00,no,yes
