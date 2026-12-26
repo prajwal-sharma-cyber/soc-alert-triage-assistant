@@ -4,6 +4,23 @@
 
 A defensive Python CLI that takes a JSON export of SIEM/EDR alerts and does the first pass a tier-1 SOC analyst makes: **scores severity, maps each alert to MITRE ATT&CK, assigns an SLA, and lists concrete next steps** — sorted so the queue is worked in the right order.
 
+## How to access this project
+
+**Who it's for:** SOC analysts, IT support staff moving into security, and hiring managers who want to see tier-1 triage reasoning.
+
+**You need:** Python 3.10+; standard library only (pytest only for tests).
+
+1. Open the repository on GitHub and read this README top to bottom — the sample output below shows what you should see.
+2. Clone it and run the included synthetic sample (no real data needed):
+
+```bash
+git clone https://github.com/prajwal-sharma-cyber/soc-alert-triage-assistant.git
+cd soc-alert-triage-assistant
+python src/triage.py data/sample_alerts.json
+```
+
+3. Compare your terminal output with **Sample output** below, then explore the linked `docs/` guides and run the tests (`python -m pytest -q` where tests are included).
+
 ## Why this project
 Alert queues fail when everything looks urgent. This tool makes triage explainable: every point comes from a visible rule (attack type, asset criticality, internet exposure, confirmation), so an analyst can defend *why* an alert is CRITICAL and what happens next.
 
