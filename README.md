@@ -70,6 +70,25 @@ python src/triage.py alerts.json
 
 Column mapping and defaults: [docs/csv-input.md](docs/csv-input.md).
 
+## SLA ageing & escalation
+
+Check the open queue against triage SLAs (CRITICAL 15 min, HIGH 1 h,
+MEDIUM 4 h, LOW 24 h) and escalate breached alerts before they age out:
+
+```bash
+python3 src/sla_escalation.py data/sample_sla_alerts.json --now 2026-12-28T12:00:00+00:00
+```
+
+Sample output:
+
+```text
+[CRITICAL] CRITICAL 'Ransomware encryption behaviour' age 120.0m / SLA 15m (8.0x) assignee=tier1-a
+[BREACHED] HIGH 'Impossible travel sign-in' age 90.0m / SLA 60m (1.5x) assignee=tier1-b
+[OK] MEDIUM 'Port scan from internal host' age 60.0m / SLA 240m (0.25x) assignee=tier1-a
+```
+
+See [docs/sla-escalation.md](docs/sla-escalation.md) for the escalation ladder.
+
 ## Skills demonstrated
 SOC triage workflow · MITRE ATT&CK · severity/SLA reasoning · Python CLI design · testing
 
