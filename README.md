@@ -99,3 +99,10 @@ SOC triage workflow · MITRE ATT&CK · severity/SLA reasoning · Python CLI desi
 
 ## Author
 Prajwal Sharma — Master of Computing (Cyber Security), Southern Cross University (2026) · Melbourne, Australia · [LinkedIn](https://www.linkedin.com/in/prajwal-sharma-503435175)
+
+## Shift handover metrics (new)
+`src/queue_metrics.py` turns the triaged queue into a one-line handover:
+open counts by severity, oldest open alert, and SLA-breach risk flagged at
+75% of SLA. Run `python3 src/queue_metrics.py` — sample output:
+`Handover: 2 open (CRITICAL:1, HIGH:1); 2 at SLA risk; oldest open: A-2`.
+See [docs/shift-handover.md](docs/shift-handover.md).
