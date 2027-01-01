@@ -1,0 +1,4 @@
+Jan  1 09:14:02 fw01 sshd[812]: Failed password for admin from 203.0.113.9
+Jan  1 09:15:40 ws22 edr[44]: Ransomware encryption behaviour on file share
+Jan  1 09:16:01 fw01 kernel: port scan blocked from 198.51.100.7
+Jan  1 09:17:22 dc01 auth: user j.smith signed in normally

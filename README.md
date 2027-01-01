@@ -93,7 +93,7 @@ See [docs/sla-escalation.md](docs/sla-escalation.md) for the escalation ladder.
 SOC triage workflow · MITRE ATT&CK · severity/SLA reasoning · Python CLI design · testing
 
 ## Roadmap
-- [x] CSV input adapter (`src/csv_adapter.py`); Syslog adapter still to come
+- [x] CSV input adapter (`src/csv_adapter.py`) and Syslog adapter (`src/syslog_adapter.py`)
 - [x] Deduplication of repeated alerts into one incident (`src/dedupe.py`)
 - [ ] Configurable scoring weights via YAML
 
@@ -106,3 +106,10 @@ open counts by severity, oldest open alert, and SLA-breach risk flagged at
 75% of SLA. Run `python3 src/queue_metrics.py` — sample output:
 `Handover: 2 open (CRITICAL:1, HIGH:1); 2 at SLA risk; oldest open: A-2`.
 See [docs/shift-handover.md](docs/shift-handover.md).
+
+## Syslog input adapter (new)
+`src/syslog_adapter.py` parses syslog exports into triage alerts with
+keyword-based severity; unparseable lines are reported, never dropped.
+Run `python3 src/syslog_adapter.py data/sample_syslog.log` — sample output:
+`[CRITICAL] SYS-2 ws22/edr: Ransomware encryption behaviour on file share`.
+See [docs/syslog-input.md](docs/syslog-input.md).
